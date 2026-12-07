@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Game Day: McKinley Athletics design preview</title>
+<meta name="description" content="Design direction 3, Game Day. A gold, youthful homepage that works like a scoreboard.">
+<link rel="icon" href="assets/img/m.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<style>
+  :root { --gold: #c9b66b; --black: #100f0c; --soft: #f5f1e2; --gap: 12px; --r: 10px; }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+  body { font: 400 17px/1.5 "Archivo", Arial, sans-serif; color: var(--black); background: var(--gold); }
+  ul, ol { list-style: none; padding: 0; }
+  img { display: block; max-width: 100%; height: auto; }
+  h1, h2, h3, .big { font-stretch: 125%; font-weight: 850; line-height: 1; letter-spacing: -.03em; text-wrap: balance; }
+  h2 { font-size: clamp(34px, 5vw, 64px); }
+  .wrap { width: min(1320px, 100%); margin-inline: auto; padding-inline: 20px; }
+  .tile { border-radius: var(--r); padding: 26px; background: #fff; }
+  .dark { background: var(--black); color: #fff; }
+  .btn { border: 0; border-radius: 999px; background: var(--gold); color: var(--black); font: 800 18px/1 "Archivo", Arial, sans-serif; font-stretch: 110%; padding: 18px 28px; cursor: pointer; }
+  .btn:hover { background: #fff; }
+  .btn.ink { background: var(--black); color: #fff; } .btn.ink:hover { background: #3a3629; }
+  :focus-visible { outline: 3px solid var(--black); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+
+  .top { display: flex; align-items: center; gap: 14px; padding-block: 16px; }
+  .brand { display: flex; align-items: center; gap: 12px; background: var(--black); color: #fff; border-radius: var(--r); padding: 9px 18px 9px 12px; margin-right: auto; }
+  .brand img { width: 58px; } .brand strong { font-size: 20px; font-weight: 800; font-stretch: 115%; line-height: 1.05; }
+  .bar { display: flex; gap: 4px; background: var(--black); border-radius: 999px; padding: 5px; }
+  .bar a { color: #fff; text-decoration: none; font-weight: 700; padding: 11px 20px; border-radius: 999px; }
+  .bar a:hover { background: var(--gold); color: var(--black); }
+
+  /* the board */
+  .board { display: grid; gap: var(--gap); grid-template-columns: repeat(12, 1fr); }
+  .hero { grid-column: span 8; grid-row: span 2; min-height: 560px; padding: 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+  .hero h1 { font-size: clamp(46px, 7.3vw, 112px); line-height: .92; letter-spacing: -.045em; }
+  .hero h1 span { display: block; } .hero h1 span + span { color: var(--gold); }
+  .hero div { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; } .hero p { font-size: 20px; max-width: 32ch; }
+  .s-tile { grid-column: span 4; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+  .s-tile h2 { font-size: 22px; letter-spacing: -.01em; }
+  .s-tile .big { font-size: clamp(50px, 5.4vw, 80px); }
+  .next { background: var(--soft); }
+  .score { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; text-align: center; font-weight: 700; }
+  .score b { display: block; background: var(--black); color: var(--gold); border-radius: 6px; font-size: 50px; font-stretch: 125%; line-height: 1; padding: 16px 0; margin-bottom: 8px; }
+
+  .block { padding-block: 84px; }
+  /* full-width cream band so sections alternate */
+  .band { background: var(--soft); box-shadow: 0 0 0 100vmax var(--soft); clip-path: inset(0 -100vmax); }
+  .gold { background: var(--gold); }
+  .block > h2 { margin-bottom: 28px; }
+  .sub { margin: -14px 0 26px; font-weight: 600; }
+
+  /* roster board */
+  .roster { display: grid; gap: 34px; }
+  .roster > div { display: grid; grid-template-columns: 230px 1fr; gap: 14px 24px; }
+  .roster h3 { font-size: 38px; } .roster p { font-weight: 600; margin-top: 6px; }
+  .flaps { display: grid; grid-template-columns: repeat(auto-fill, minmax(212px, 1fr)); gap: 8px; }
+  .flaps li { position: relative; display: flex; align-items: center; min-height: 78px; padding: 12px 18px; border-radius: 7px; background: var(--black); color: #fff; font-weight: 750; font-stretch: 112%; font-size: 19px; line-height: 1.12; }
+  .flaps li::before, .flaps li::after { content: ""; position: absolute; top: calc(50% - 7px); width: 5px; height: 14px; background: var(--gold); }
+  .flaps li::before { left: 0; border-radius: 0 3px 3px 0; } .flaps li::after { right: 0; border-radius: 3px 0 0 3px; }
+  .on .flaps li { background: #fff; color: var(--black); }
+  .live { display: inline-block; background: var(--black); color: #fff; border-radius: 999px; padding: 5px 13px; font-size: 15px; }
+
+  /* join */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
+  .steps > li { display: flex; flex-direction: column; min-height: 350px; }
+  .steps b { font-size: 120px; font-weight: 900; font-stretch: 125%; line-height: .8; letter-spacing: -.06em; margin-bottom: auto; }
+  .steps .dark b { color: var(--gold); }
+  .steps h3 { font-size: 25px; margin: 34px 0 10px; } .steps li li + li { margin-top: 5px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+
+  /* games */
+  .sched { padding: 10px 30px; }
+  .sched li { display: grid; grid-template-columns: 1.1fr 1.8fr 1.4fr 1fr; gap: 4px 20px; align-items: center; padding: 22px 0; }
+  .sched li + li { border-top: 1px solid #45402f; }
+  .sched strong { font-size: 25px; font-weight: 800; font-stretch: 118%; line-height: 1.1; color: var(--gold); }
+
+  /* people */
+  .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+  .team article { padding: 0; overflow: hidden; }
+  .team img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .team div { padding: 22px 24px 26px; } .team h3 { font-size: 26px; } .team .role { color: var(--gold); font-weight: 700; margin: 7px 0; }
+
+  .foot { position: relative; background: var(--black); color: #fff; padding-block: 56px; }
+  .foot .wrap { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 36px; }
+  .foot .big { color: var(--gold); font-size: clamp(30px, 3.5vw, 48px); } .foot h2 { font-size: 20px; letter-spacing: -.01em; margin-bottom: 8px; }
+  .foot p { overflow-wrap: anywhere; } .foot small { grid-column: 1 / -1; font-size: 14px; }
+
+  @media (max-width: 980px) {
+    .hero { grid-column: 1 / -1; min-height: 440px; } .s-tile { grid-column: span 6; min-height: 230px; }
+    .steps { grid-template-columns: 1fr 1fr; } .steps > li { min-height: 270px; }
+    .roster > div { grid-template-columns: 1fr; }
+    .sched li { grid-template-columns: 1fr 1fr; }
+    .foot .wrap { grid-template-columns: 1fr 1fr; } .foot .big { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) {
+    :root { --gap: 8px; }
+    .wrap { padding-inline: 12px; }
+    .bar { position: fixed; z-index: 6; inset: auto 10px 10px; justify-content: space-between; box-shadow: 0 0 0 3px var(--gold); }
+    .bar a { flex: 1; text-align: center; padding: 15px 4px; }
+    .hero { padding: 24px 20px; min-height: 400px; } .hero h1 { font-size: 13vw; }
+    .s-tile { padding: 18px 16px; min-height: 196px; } .s-tile .big { font-size: 8.7vw; } .s-tile h2 { font-size: 18px; }
+    .score { gap: 6px; font-size: 14px; } .score b { font-size: 30px; padding: 14px 0; }
+    .block { padding-block: 60px; }
+    .flaps { grid-template-columns: 1fr 1fr; } .flaps li { min-height: 66px; padding: 10px 12px; font-size: 16px; font-stretch: 100%; }
+    .steps { grid-template-columns: 1fr; } .steps > li { min-height: 0; display: grid; grid-template-columns: 78px 1fr; }
+    .steps b { font-size: 76px; grid-row: 1 / 3; } .steps h3 { margin: 0 0 8px; font-size: 22px; }
+    .sched { padding: 6px 20px; } .sched li { grid-template-columns: 1fr; }
+    .team { grid-template-columns: 1fr; } .team article { display: grid; grid-template-columns: 132px 1fr; } .team img { height: 100%; aspect-ratio: auto; min-height: 168px; } .team div { padding: 16px; } .team h3 { font-size: 21px; }
+    .foot { padding-bottom: 116px; } .foot .wrap { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .js .fl { opacity: 0; transform: perspective(700px) rotateX(-80deg); transform-origin: 50% 0; transition: transform .5s cubic-bezier(.2, .8, .3, 1), opacity .15s; transition-delay: calc(var(--i, 0) * 45ms); }
+    .js .fl.vis { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+<script>if ('IntersectionObserver' in window) document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<header class="wrap top">
+  <div class="brand"><img src="assets/img/m.png" alt="McKinley M logo" width="1372" height="990"><strong>McKinley<br>Athletics</strong></div>
+  <nav class="bar" aria-label="Main"><a href="#sports">Sports</a><a href="#join">Join</a><a href="#games">Games</a><a href="#people">Staff</a></nav>
+</header>
+<main class="wrap">
+  <div class="board">
+    <section class="tile dark hero">
+      <h1><span>Find your team.</span> <span>Wear the M.</span></h1>
+      <div><button type="button" class="btn">Join a Team</button><p>56 teams in 21 sports. Here's how you get on one.</p></div>
+    </section>
+    <section class="tile s-tile fl"><h2>In season now</h2><div><p class="big">Winter</p><p>November to February</p></div></section>
+    <section class="tile s-tile next fl" style="--i:2"><h2>Next game</h2>
+      <div class="score"><span><b>00</b>McKinley</span><span>vs</span><span><b>00</b>Guest</span></div><p>Sample layout</p></section>
+  </div>
+
+  <section class="block" id="sports">
+    <h2>Sports by season</h2>
+    <div class="roster">
+      <div class="on"><div><h3>Winter</h3><p>November to February</p><p class="live">In season now</p></div>
+        <ul class="flaps"><li>Boys Basketball</li><li>Girls Basketball</li><li>Canoe Paddling</li><li>Boys Soccer</li><li>Girls Soccer</li><li>Swimming</li><li>Wrestling</li><li>JV Baseball</li><li>JV Girls Tennis</li></ul></div>
+      <div><div><h3>Spring</h3><p>February to May</p></div>
+        <ul class="flaps"><li>Varsity Baseball</li><li>Girls Flag Football</li><li>Golf</li><li>Judo</li><li>Varsity Softball</li><li>Girls Surfing</li><li>Varsity Tennis</li><li>Track &amp; Field</li><li>Boys Volleyball</li><li>Girls Water Polo</li></ul></div>
+      <div><div><h3>Fall</h3><p>August to November</p></div>
+        <ul class="flaps"><li>Bowling</li><li>Cheerleading</li><li>Cross Country</li><li>Football</li><li>Soft Tennis</li><li>JV Softball</li><li>Girls Volleyball</li></ul></div>
+    </div>
+  </section>
+
+  <section class="block band" id="join">
+    <h2>How to join a team</h2>
+    <ol class="steps">
+      <li class="tile dark fl"><b aria-hidden="true">1</b><h3>Sign up</h3><p>Tell us your name, your grade, and the sport you want to play.</p></li>
+      <li class="tile gold fl" style="--i:2"><b aria-hidden="true">2</b><h3>Do your forms</h3><ul><li>Physical, from your doctor. One per year.</li><li>Parent consent. One per sport.</li><li>Media release, signed by a parent.</li></ul></li>
+      <li class="tile dark fl" style="--i:4"><b aria-hidden="true">3</b><h3>Get cleared</h3><p>Our athletic trainers check every form before you can come out for the team.</p></li>
+      <li class="tile gold fl" style="--i:6"><b aria-hidden="true">4</b><h3>Keep your grades up</h3><p>A 2.0 GPA and no F's. Be in every class, on time.</p></li>
+    </ol>
+    <div class="acts"><button type="button" class="btn ink">Join a Team</button><button type="button" class="btn ink">Get the forms</button></div>
+  </section>
+
+  <section class="block" id="games">
+    <h2>Upcoming games</h2>
+    <p class="sub">Sample layout. The real schedule goes here.</p>
+    <ul class="tile dark sched">
+      <li><span>Day, date, time</span><strong>Girls Basketball</strong><span>Opponent name</span><span>Location</span></li>
+      <li><span>Day, date, time</span><strong>Boys Soccer</strong><span>Opponent name</span><span>Location</span></li>
+      <li><span>Day, date, time</span><strong>Wrestling</strong><span>Event name</span><span>Location</span></li>
+      <li><span>Day, date, time</span><strong>Canoe Paddling</strong><span>Event name</span><span>Location</span></li>
+    </ul>
+  </section>
+
+  <section class="block band" id="people">
+    <h2>Who to talk to</h2>
+    <div class="team">
+      <article class="tile dark fl"><img src="assets/img/bob-morikuni.jpg" alt="Bob Morikuni on the McKinley campus" width="518" height="720" style="object-position:50% 30%"><div><h3>Bob Morikuni</h3><p class="role">Athletic Director since 2012</p><p>Teams, coaches, and eligibility.</p></div></article>
+      <article class="tile dark fl" style="--i:2"><img src="assets/img/tomoki-kanaoka.jpg" alt="Tomoki Kanaoka on the McKinley campus" width="644" height="906" style="object-position:50% 32%"><div><h3>Tomoki Kanaoka</h3><p class="role">Athletic Trainer since 2005</p><p>Forms, clearance, and injuries.</p></div></article>
+      <article class="tile dark fl" style="--i:4"><img src="assets/img/leanna-goeckeritz.jpg" alt="Leanna Goeckeritz on the McKinley campus" width="659" height="1191" style="object-position:50% 46%"><div><h3>Leanna Goeckeritz</h3><p class="role">Athletic Trainer since 2010</p><p>Forms, clearance, and injuries.</p></div></article>
+    </div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p class="big">Sacrifice. Humility. Believe.</p>
+    <div><h2>Visit</h2><p>McKinley High School<br>1039 S. King St<br>Honolulu, Hawaiʻi 96814</p></div>
+    <div><h2>Contact</h2><p>808-594-0940<br>athletics@mckinleyhs.k12.hi.us</p></div>
+    <small>Design preview. Not an official school site.</small>
+  </div>
+</footer>
+<script>
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    document.querySelectorAll('.flaps').forEach(function (u) {
+      Array.prototype.forEach.call(u.children, function (li, i) { li.classList.add('fl'); li.style.setProperty('--i', i); });
+    });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } });
+    });
+    document.querySelectorAll('.fl').forEach(function (el) { io.observe(el); });
+  })();
+</script>
+</body>
+</html>
