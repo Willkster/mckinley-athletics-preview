@@ -1,0 +1,28 @@
+---
+layout: page
+title: Game Schedule
+description: Upcoming games and recent results for McKinley High School teams.
+kicker: Go Tigers
+---
+{% assign t = site.data.pages.schedule %}{% assign today = site.time | date: "%Y-%m-%d" %}{% assign games = site.data.games | sort: "date" %}
+<section class="band">
+  <div class="wrap">
+    <p class="lede big">{{ t.intro }}</p>
+    <h2 class="rv">Upcoming</h2>
+    {% assign up = 0 %}
+    <ul class="gamelist" data-upcoming>
+      {% for g in games %}{% assign d = g.date | date: "%Y-%m-%d" %}{% if d >= today %}{% assign up = up | plus: 1 %}{% include game.html game=g %}{% endif %}{% endfor %}
+    </ul>
+    <p class="empty"{% if up > 0 %} hidden{% endif %}>{{ t.empty }}</p>
+  </div>
+</section>
+<section class="band alt">
+  <div class="wrap">
+    <h2 class="rv">Recent results</h2>
+    {% assign past = games | reverse %}{% assign done = 0 %}
+    <ul class="gamelist results" data-results>
+      {% for g in past %}{% if g.result and g.result != "" %}{% assign done = done | plus: 1 %}{% include game.html game=g results=true %}{% endif %}{% endfor %}
+    </ul>
+    <p class="empty"{% if done > 0 %} hidden{% endif %}>No results posted yet.</p>
+  </div>
+</section>

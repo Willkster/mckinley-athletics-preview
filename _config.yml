@@ -1,3 +1,19 @@
+# McKinley Athletics. GitHub Pages builds this with Jekyll on every save.
+title: McKinley Athletics
+description: How to join a team at McKinley High School in Honolulu. Sports by season, forms, game schedule, athletic training, and who to talk to.
+timezone: Pacific/Honolulu
+# Before launch the site lives at willkster.github.io/mckinley-athletics-preview.
+# tools/launch.sh sets baseurl to "" and launched to true when the domain goes live.
+baseurl: /mckinley-athletics-preview
+url: https://willkster.github.io
+launched: false
+permalink: /news/:year/:title.html
+markdown: kramdown
 exclude:
   - tools
   - README.md
+  - .pages.yml
+  - Gemfile
+  - Gemfile.lock
+plugins:
+  - jekyll-sitemap

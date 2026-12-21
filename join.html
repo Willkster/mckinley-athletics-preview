@@ -1,0 +1,70 @@
+---
+layout: page
+title: Join a Team
+description: How to join a McKinley High School team. Sign up, turn in your physical, parent consent and media release forms, get cleared by the athletic trainers, and stay eligible.
+kicker: Step by step
+---
+{% assign s = site.data.settings %}{% assign t = site.data.pages.join %}
+<section class="band">
+  <div class="wrap">
+    <p class="lede big">{{ t.intro }}</p>
+    <ol class="steps light">
+      <li class="rv"><b aria-hidden="true">1</b><h2 class="h3">Sign up</h2><p>Fill out the athletics sign-up form with your name, phone, grade, and the sports you want to play.</p><p><a class="btn small" href="{{ s.signup_url }}" target="_blank" rel="noopener">Open the sign-up form</a></p></li>
+      <li class="rv"><b aria-hidden="true">2</b><h2 class="h3">Do your forms</h2><p>Three forms, listed below. Your doctor does the physical. A parent or guardian signs the other two.</p></li>
+      <li class="rv"><b aria-hidden="true">3</b><h2 class="h3">Get cleared</h2><p>Our athletic trainers check every form before you can come out for the team. Ask them if anything's missing.</p></li>
+      <li class="rv"><b aria-hidden="true">4</b><h2 class="h3">Stay eligible</h2><p>Keep a 2.0 GPA with no F's, and be in every class on time.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band alt" id="forms">
+  <div class="wrap">
+    <h2 class="rv">Forms you'll need</h2>
+    <p class="lede">Get all three done before tryouts. Download them here, print them, and fill them out.</p>
+    <ul class="forms">
+      {% for f in site.data.forms %}<li class="rv">
+        <div><h3>{{ f.title }}</h3><p><b>{{ f.how_often }}.</b> {{ f.who }}{% if f.note and f.note != "" %} {{ f.note }}{% endif %}</p></div>
+        <a class="btn dark small" href="{{ f.file | relative_url }}" target="_blank" rel="noopener">Download PDF<span class="sr"> for {{ f.title }}</span></a>
+      </li>
+      {% endfor %}
+    </ul>
+    <div class="callout rv">
+      <h3>Every year: concussion education</h3>
+      <p>Students and parents watch a short concussion video once a year on <a href="https://hcamp.info/" target="_blank" rel="noopener">HCAMP Brainspace</a>. Students in contact sports also take the <a href="https://impacttest.com/" target="_blank" rel="noopener">ImPACT</a> baseline test. <a href="{{ '/training.html#concussion' | relative_url }}">More about concussion management</a></p>
+    </div>
+    <p class="reminder rv">{{ t.reminder }}</p>
+  </div>
+</section>
+
+<section class="band" id="eligibility">
+  <div class="wrap two">
+    <div class="rv">
+      <h2>Staying eligible</h2>
+      <p class="lede">These come from the athletics office's eligibility rules. Ask Bob Morikuni if you're not sure where you stand.</p>
+    </div>
+    <ul class="checks rv">
+      <li><b>Grades.</b> Your most recent report card shows a GPA of at least 2.0 and no F's. Otherwise you're on academic probation.</li>
+      <li><b>Attendance.</b> Attend all your classes, and be on time.</li>
+      <li><b>Forms.</b> Physical once a year. Parent consent for each sport. Media release signed with "Yes" checked.</li>
+      <li><b>Levels.</b> {{ site.data.pages.sports.levels }}</li>
+    </ul>
+  </div>
+</section>
+
+{% assign c = site.data.pages.code %}
+<section class="band dark" id="code">
+  {% include tiger.html %}
+  <div class="wrap">
+    <h2 class="rv">Athletic code</h2>
+    <p class="lede rv">{{ c.intro }}</p>
+    <div class="code rv">
+      <h3>The Code for Living</h3>
+      <p>{{ c.preamble }}</p>
+      <div class="code-cols">
+        <div><h4>As an individual</h4><ul>{% for x in c.individual %}<li>{{ x }}</li>{% endfor %}</ul></div>
+        <div><h4>As a member of a team</h4><ul>{% for x in c.team %}<li>{{ x }}</li>{% endfor %}</ul></div>
+        <div><h4>As a member of society</h4><ul>{% for x in c.society %}<li>{{ x }}</li>{% endfor %}</ul></div>
+      </div>
+    </div>
+  </div>
+</section>

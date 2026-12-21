@@ -1,0 +1,56 @@
+# Every sport McKinley offers. Edited in Pages CMS under "Sports".
+- name: Bowling
+  season: fall
+- name: Cheerleading
+  season: fall
+  note: Sideline and competition
+- name: Cross Country
+  season: fall
+- name: Football
+  season: fall
+- name: Soft Tennis
+  season: fall
+- name: JV Softball
+  season: fall
+- name: Girls Volleyball
+  season: fall
+- name: JV Baseball
+  season: winter
+- name: Boys Basketball
+  season: winter
+  coach: Duane Omori
+- name: Girls Basketball
+  season: winter
+- name: Canoe Paddling
+  season: winter
+- name: Boys Soccer
+  season: winter
+- name: Girls Soccer
+  season: winter
+- name: Swimming
+  season: winter
+- name: Wrestling
+  season: winter
+- name: JV Girls Tennis
+  season: winter
+- name: Varsity Baseball
+  season: spring
+  coach: Kyle Kurahashi-Takenaka
+- name: Golf
+  season: spring
+- name: Boys Volleyball
+  season: spring
+- name: Judo
+  season: spring
+- name: Varsity Softball
+  season: spring
+- name: Varsity Tennis
+  season: spring
+- name: Track & Field
+  season: spring
+- name: Girls Water Polo
+  season: spring
+- name: Girls Flag Football
+  season: spring
+- name: Girls Surfing
+  season: spring

@@ -1,0 +1,52 @@
+---
+layout: page
+title: Athletic Training
+description: McKinley's athletic training room, hours and location, requirements for participation, and the concussion management program.
+---
+{% assign s = site.data.settings %}{% assign t = site.data.pages.training %}
+<section class="band">
+  <div class="wrap two">
+    <div class="rv">
+      <p class="quote">"{{ t.quote }}"</p>
+    </div>
+    <div class="prose rv">
+      <h2>Our athletic training</h2>
+      {{ t.about | markdownify }}
+    </div>
+  </div>
+</section>
+<section class="band alt" id="hours">
+  <div class="wrap">
+    <h2 class="rv">Hours and location</h2>
+    <dl class="facts rv">
+      <div><dt>Training room hours</dt><dd>{{ s.training_hours }}</dd></div>
+      <div><dt>Where</dt><dd>{{ s.training_location }}<br>{{ s.address_line }}, {{ s.city_line }}</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="band" id="requirements">
+  <div class="wrap two">
+    <h2 class="rv">Requirements for participation</h2>
+    <div class="prose rv">
+      {{ t.requirements | markdownify }}
+      <p><a class="btn dark small" href="{{ '/join.html#forms' | relative_url }}">Get the forms</a></p>
+    </div>
+  </div>
+</section>
+<section class="band alt" id="concussion">
+  <div class="wrap two">
+    <h2 class="rv">Concussion management</h2>
+    <div class="prose rv">{{ t.concussion | markdownify }}</div>
+  </div>
+</section>
+<section class="people">
+  <div class="wrap">
+    <h2 class="rv">Your athletic trainers</h2>
+    {% assign trainers = site.data.staff | where: "group", "trainer" %}
+    <div class="team two-up">
+      {% for p in trainers %}<article class="rv"><img src="{{ p.photo | relative_url }}" alt="{{ p.name }}" loading="lazy"><h3>{{ p.name }}{% if p.credentials %}, {{ p.credentials }}{% endif %}</h3><p class="role">{{ p.role }}{% if p.since %} since {{ p.since }}{% endif %}</p>
+        <p>{% if p.email and p.email != "" %}<a href="mailto:{{ p.email }}">{{ p.email }}</a>{% endif %}{% if p.phone and p.phone != "" %}<br><a href="tel:{{ p.phone | remove: '-' | remove: ' ' | remove: '(' | remove: ')' }}">{{ p.phone }}</a>{% endif %}</p></article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

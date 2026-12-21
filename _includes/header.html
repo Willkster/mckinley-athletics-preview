@@ -1,0 +1,13 @@
+{% assign s = site.data.settings %}{% unless site.launched %}<p class="note">Preview. Not the official school site yet.</p>
+{% endunless %}{% if s.announcement != "" and s.announcement %}<p class="announce">{{ s.announcement | escape }}</p>
+{% endif %}<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/img/m.png' | relative_url }}" alt="" width="1372" height="990"><span>M<span class="lc">c</span>Kinley Athletics</span></a>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      {% for item in site.data.nav %}{% assign link = item.url | relative_url %}<a href="{{ link }}"{% if page.url == item.url or page.nav == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      {% endfor %}<a class="btn" href="{{ s.signup_url }}" target="_blank" rel="noopener">Join a Team</a>
+    </nav>
+  </div>
+</header>

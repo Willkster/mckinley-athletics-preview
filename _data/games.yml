@@ -1,0 +1,24 @@
+# Game schedule. Edited in Pages CMS under "Game schedule".
+# The three rows marked sample are placeholders so the layout can be reviewed.
+# tools/launch.sh refuses to launch while any sample row is left.
+- date: 2027-01-08
+  time: 6:00 pm
+  sport: Girls Basketball
+  opponent: Sample opponent
+  home: true
+  location: McKinley Gym
+  sample: true
+- date: 2027-01-09
+  time: 10:00 am
+  sport: Wrestling
+  opponent: Sample meet
+  home: false
+  location: Sample location
+  sample: true
+- date: 2027-01-12
+  time: 7:00 pm
+  sport: Boys Soccer
+  opponent: Sample opponent
+  home: true
+  location: Sample location
+  sample: true

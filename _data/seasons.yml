@@ -1,0 +1,10 @@
+# Fixed season windows (from the 2025-26 athletics brochure). Not edited in Pages CMS.
+- key: fall
+  name: Fall
+  months: August to November
+- key: winter
+  name: Winter
+  months: November to February
+- key: spring
+  name: Spring
+  months: February to May

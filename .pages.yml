@@ -1,0 +1,344 @@
+# Pages CMS setup. This decides what Leanna can edit and what the forms look like.
+# Layout and styling are not listed here, so they can't be changed from the editor.
+media:
+  - name: images
+    label: Photos
+    input: assets/uploads
+    output: /assets/uploads
+    categories: [image]
+  - name: documents
+    label: PDF forms
+    input: assets/forms
+    output: /assets/forms
+    extensions: [pdf]
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: games
+    label: Game schedule
+    type: file
+    path: _data/games.yml
+    list: true
+    fields:
+      - name: date
+        label: Date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: time
+        label: Start time
+        type: string
+        description: "Like 6:00 pm. Leave blank if it isn't set yet."
+      - name: sport
+        label: Team
+        type: string
+        required: true
+        description: "Like Girls Basketball or JV Baseball."
+      - name: opponent
+        label: Opponent or event
+        type: string
+        required: true
+      - name: home
+        label: Home game
+        type: boolean
+        default: true
+      - name: location
+        label: Location
+        type: string
+      - name: result
+        label: Result
+        type: string
+        description: "Fill in after the game, like W 54-40 or L 2-3. Games with a result show under Recent results."
+      - name: sample
+        label: Sample row
+        type: boolean
+        hidden: true
+
+  - name: sports
+    label: Sports
+    type: file
+    path: _data/sports.yml
+    list: true
+    fields:
+      - name: name
+        label: Sport
+        type: string
+        required: true
+      - name: season
+        label: Season
+        type: select
+        required: true
+        options:
+          values:
+            - { value: fall, label: Fall }
+            - { value: winter, label: Winter }
+            - { value: spring, label: Spring }
+      - name: coach
+        label: Head coach
+        type: string
+        description: "Optional. Leave blank to hide."
+      - name: note
+        label: Short note
+        type: string
+        description: "Optional, like Sideline and competition."
+
+  - name: staff
+    label: Staff
+    type: file
+    path: _data/staff.yml
+    list: true
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: role
+        label: Job title
+        type: string
+      - name: credentials
+        label: Credentials
+        type: string
+        description: "Like MS, ATC. Optional."
+      - name: group
+        label: Shows up as
+        type: select
+        options:
+          values:
+            - { value: director, label: Athletic director }
+            - { value: trainer, label: Athletic trainer }
+            - { value: assistant, label: Assistant athletic director }
+      - name: since
+        label: At McKinley since
+        type: string
+      - name: photo
+        label: Photo
+        type: image
+        options:
+          media: images
+      - name: email
+        label: Email
+        type: string
+      - name: phone
+        label: Phone
+        type: string
+      - name: hours
+        label: Office hours
+        type: string
+      - name: ask_about
+        label: Ask about
+        type: string
+        description: "Shows as: Ask Bob about teams, coaches, and eligibility."
+      - name: note
+        label: Short note
+        type: string
+        description: "Used for assistant athletic directors, like Baseball head coach."
+      - name: bio
+        label: Bio
+        type: text
+        description: "Leave a blank line between paragraphs."
+
+  - name: forms
+    label: Forms
+    type: file
+    path: _data/forms.yml
+    list: true
+    fields:
+      - name: title
+        label: Form name
+        type: string
+        required: true
+      - name: file
+        label: PDF
+        type: file
+        required: true
+        options:
+          media: documents
+          extensions: [pdf]
+      - name: who
+        label: Who fills it out
+        type: string
+      - name: how_often
+        label: How often
+        type: string
+        description: "Like Once a year or One for each sport."
+      - name: note
+        label: Extra note
+        type: string
+
+  - name: news
+    label: News
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: layout
+        type: string
+        hidden: true
+        default: post
+      - name: title
+        label: Headline
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: summary
+        label: One-line summary
+        type: string
+        description: "Shows on the home page and the news list."
+      - name: image
+        label: Photo
+        type: image
+        options:
+          media: images
+      - name: image_alt
+        label: Photo description
+        type: string
+        description: "What's in the photo, for people using screen readers."
+      - name: body
+        label: Story
+        type: rich-text
+        options:
+          media: images
+
+  - name: settings
+    label: Site settings
+    type: file
+    path: _data/settings.yml
+    fields:
+      - name: current_season
+        label: Season in progress
+        type: select
+        description: "Sets the In season now section on the home page. Pick None between seasons to hide it."
+        options:
+          values:
+            - { value: fall, label: Fall }
+            - { value: winter, label: Winter }
+            - { value: spring, label: Spring }
+            - { value: none, label: None }
+      - name: announcement
+        label: Announcement bar
+        type: string
+        description: "One line shown at the top of every page. Leave blank to hide it."
+      - name: signup_url
+        label: Sign-up form link
+        type: string
+        description: "Every Join a Team button goes here."
+      - name: phone
+        label: Athletics phone
+        type: string
+      - name: email
+        label: Athletics email
+        type: string
+      - name: school_phone
+        label: School main office phone
+        type: string
+      - name: address_line
+        label: Street address
+        type: string
+      - name: city_line
+        label: City, state, ZIP
+        type: string
+      - name: office_hours
+        label: Athletic director's office hours
+        type: string
+      - name: training_hours
+        label: Training room hours
+        type: string
+      - name: training_location
+        label: Training room location
+        type: string
+      - name: gear_store_url
+        label: Tigers gear store link
+        type: string
+      - name: instagram_url
+        label: Instagram link
+        type: string
+        description: "Full link. Leave blank to hide."
+      - name: facebook_url
+        label: Facebook link
+        type: string
+        description: "Full link. Leave blank to hide."
+      - name: title_ix_url
+        label: Title IX complaint form link
+        type: string
+
+  - name: pages
+    label: Page text
+    type: file
+    path: _data/pages.yml
+    fields:
+      - name: home
+        label: Home page
+        type: object
+        fields:
+          - { name: headline_1, label: Headline first line, type: string }
+          - { name: headline_2, label: Headline second line (gold), type: string }
+          - { name: intro, label: Intro under the headline, type: text }
+          - { name: join_heading, label: How to join heading, type: string }
+          - { name: people_heading, label: Staff heading, type: string }
+      - name: join
+        label: Join a Team page
+        type: object
+        fields:
+          - { name: title, label: Title, type: string, hidden: true }
+          - { name: intro, label: Intro, type: text }
+          - { name: reminder, label: Reminder under the forms, type: text }
+      - name: sports
+        label: Sports page
+        type: object
+        fields:
+          - { name: title, label: Title, type: string, hidden: true }
+          - { name: intro, label: Intro, type: text }
+          - { name: levels, label: JV and varsity note, type: text }
+      - name: schedule
+        label: Schedule page
+        type: object
+        fields:
+          - { name: title, label: Title, type: string, hidden: true }
+          - { name: intro, label: Intro, type: text }
+          - { name: empty, label: Message when no games are posted, type: text }
+      - name: training
+        label: Athletic Training page
+        type: object
+        fields:
+          - { name: title, label: Title, type: string, hidden: true }
+          - { name: quote, label: Quote, type: string }
+          - { name: about, label: Our athletic training, type: text }
+          - { name: requirements, label: Requirements for participation, type: text }
+          - { name: concussion, label: Concussion management, type: text, description: "Links look like [HCAMP Brainspace](https://hcamp.info/)." }
+      - name: about
+        label: About page
+        type: object
+        fields:
+          - { name: title, label: Title, type: string, hidden: true }
+          - { name: statement, label: Our program, type: text }
+          - { name: goals, label: Goals, type: text, list: true }
+          - { name: coaching, label: Our coaching staff, type: text }
+          - { name: values, label: Values line, type: string }
+      - name: code
+        label: Athletic code
+        type: object
+        fields:
+          - { name: intro, label: Intro, type: text }
+          - { name: preamble, label: Code for Living opening, type: text }
+          - { name: individual, label: As an individual, type: text, list: true }
+          - { name: team, label: As a member of a team, type: text, list: true }
+          - { name: society, label: As a member of society, type: text, list: true }
+      - name: contact
+        label: Contact page
+        type: object
+        fields:
+          - { name: title, label: Title, type: string, hidden: true }
+          - { name: intro, label: Intro, type: text }

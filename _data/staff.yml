@@ -1,0 +1,82 @@
+# Athletic office staff. Edited in Pages CMS under "Staff".
+- name: Bob Morikuni
+  role: Athletic Director
+  group: director
+  since: December 2012
+  photo: /assets/uploads/bob-morikuni.jpg
+  email: Bob.Morikuni@k12.hi.us
+  phone: (808) 594-0914
+  ask_about: Teams, coaches, and eligibility
+  hours: Monday to Friday, 8:00 am to 4:30 pm
+  bio: |-
+    Bob Morikuni has been the athletic director at McKinley High School since December 2012. Prior to that Bob
+    taught PE/Health/Study Skills/Driver's Education for 8 years at McKinley High School. Bob coached the Varsity
+    Boys Basketball team for 9 years and in 2007 won the HHSAA D2 State Championship. He also coached the Girls
+    Varsity Basketball team in 2007 winning the OIA D2 Championship.
+
+
+    Bob has a Master's Degree in Teaching (Health) from the University of Hawaiʻi at Mānoa. A Bachelor's Degree in
+    PE from Whittier College. While at Whittier, he played two years of baseball.
+
+
+    Bob is born and raised in Honolulu, Hawaii. He is married with two daughters and enjoys teaching and
+    continuously building the athletic programs at McKinley High School.
+- name: Tomoki Kanaoka
+  role: Athletic Trainer
+  credentials: MS, ATC
+  group: trainer
+  since: September 2005
+  photo: /assets/uploads/tomoki-kanaoka.jpg
+  email: Tomoki.Kanaoka@k12.hi.us
+  phone: 808-864-5210
+  ask_about: Forms, clearance, and injuries
+  hours: By appointment
+  bio: |-
+    Tomoki Kanaoka has been an athletic trainer at McKinley High School since September 2005. He is born and raised
+    in Japan and moved to Hawaii in 1997. Tomoki worked as a computer engineer at Toshiba Japan and played rugby for
+    the company's club before moving to Hawaii. He ended his competitive career as a rugby player and moved to
+    Hawaii, pursued sports medicine, and became an athletic trainer. He earned a Master of Science Degree in
+    Athletic Training from the University of Hawaiʻi at Mānoa.
+
+
+    Tomoki worked as a special program coordinator and instructor at the University of Hawaiʻi at Mānoa for more
+    than a decade and taught online courses in athletic training for Japanese students. Moreover, he developed
+    biannual seminars for visiting students and provided hands-on experiences.
+
+
+    Tomoki accompanied the United States men's national rugby team to the 2019 Rugby World Cup in Japan. He worked
+    as Team Liaison Officer and was the main point of contact for the team management staff, pool manager, the
+    organizing committee, and local stakeholders.
+- name: Leanna Goeckeritz
+  role: Athletic Trainer
+  credentials: MS, ATC
+  group: trainer
+  since: "2010"
+  photo: /assets/uploads/leanna-goeckeritz.jpg
+  email: Leanna.Goeckeritz@k12.hi.us
+  phone: ""
+  ask_about: Forms, clearance, and injuries
+  hours: By appointment
+  bio: |-
+    Leanna has been an athletic trainer at McKinley High School since 2010. She was born and raised in Maryland
+    before attending Charleston Southern University, in Charleston, SC, where she obtained her Bachelor of Science
+    degree in Athletic Training and became a certified athletic trainer in 2008. She then moved to Hawaii to obtain
+    her Master of Science degree in Advanced Athletic Training from the University of Hawaiʻi at Mānoa, graduating
+    in 2010. Prior to working at McKinley High School, Leanna worked part-time for both Sacred Hearts Academy in
+    Honolulu, HI and Elam Sports Medicine in Kapolei, HI. Leanna also served as Treasurer for the Hawaii Athletic
+    Trainers Association from 2017-2020 and has served on the HATA State Leadership Forum committee since 2014.
+- name: Jodi Tanabe-Hanzawa
+  role: Assistant Athletic Director
+  group: assistant
+  photo: /assets/uploads/jodi-tanabe-hanzawa.jpg
+  note: Teacher at McKinley High School
+- name: Duane Omori
+  role: Assistant Athletic Director
+  group: assistant
+  photo: /assets/uploads/duane-omori.jpg
+  note: Boys Basketball head coach
+- name: Kyle Kurahashi-Takenaka
+  role: Assistant Athletic Director
+  group: assistant
+  photo: /assets/uploads/kyle-kurahashi-takenaka.jpg
+  note: Baseball head coach

@@ -1,0 +1,31 @@
+---
+layout: page
+title: Sports
+description: Every sport at McKinley High School by season, fall, winter and spring, with coaches where we have them listed.
+kicker: Fall, winter, and spring
+---
+{% assign s = site.data.settings %}{% assign t = site.data.pages.sports %}
+<section class="band">
+  <div class="wrap">
+    <p class="lede big">{{ t.intro }} {{ t.levels }}</p>
+    <div class="seasons">
+      {% for se in site.data.seasons %}{% assign list = site.data.sports | where: "season", se.key %}
+      <section class="season-block rv{% if se.key == s.current_season %} on{% endif %}" id="{{ se.key }}" aria-labelledby="h-{{ se.key }}">
+        <h2 id="h-{{ se.key }}">{{ se.name }} <small>{{ se.months }}{% if se.key == s.current_season %}. In season now.{% endif %}</small></h2>
+        <ul class="sport-list">
+          {% for sp in list %}<li><h3>{{ sp.name }}</h3>{% if sp.note and sp.note != "" %}<p>{{ sp.note }}</p>{% endif %}{% if sp.coach and sp.coach != "" %}<p class="coach">Head coach: {{ sp.coach }}</p>{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="band dark cta">
+  {% include tiger.html %}
+  <div class="wrap">
+    <h2 class="rv">Found your sport?</h2>
+    <p class="lede rv">Sign up, then get your forms done before tryouts.</p>
+    <div class="acts rv"><a class="btn" href="{{ s.signup_url }}" target="_blank" rel="noopener">Join a Team</a><a class="btn line" href="{{ '/join.html' | relative_url }}">How to join</a></div>
+  </div>
+</section>

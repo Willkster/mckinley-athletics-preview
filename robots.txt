@@ -1,2 +1,7 @@
+---
+layout: null
+sitemap: false
+---
 User-agent: *
-Disallow: /
+{% if site.launched %}Allow: /
+Sitemap: {{ '/sitemap.xml' | absolute_url }}{% else %}Disallow: /{% endif %}

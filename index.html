@@ -1,48 +1,92 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>McKinley Athletics design preview</title>
-<meta name="description" content="Three homepage design directions for McKinley Athletics. Design preview only.">
-<link rel="icon" href="assets/img/m.png">
-<style>
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: #111; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .tabs { position: fixed; inset: 0 0 auto; height: 52px; display: flex; background: #111; z-index: 2; }
-  .tabs button {
-    flex: 1; border: 0; border-bottom: 4px solid transparent; background: none; color: #fff; cursor: pointer;
-    font: 600 15px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  }
-  .tabs button:hover { background: #262626; }
-  .tabs button[aria-pressed="true"] { color: #c9b66b; border-bottom-color: #c9b66b; }
-  .tabs button:focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
-  .stage { position: absolute; inset: 52px 0 0; }
-  iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
-</style>
-</head>
-<body>
-<nav class="tabs" aria-label="Design directions">
-  <button type="button" data-src="design-1.html" aria-pressed="true">Stripes</button>
-  <button type="button" data-src="design-2.html" aria-pressed="false">King Street</button>
-  <button type="button" data-src="design-3.html" aria-pressed="false">Game Day</button>
-</nav>
-<main class="stage">
-  <h1 class="sr">McKinley Athletics design preview</h1>
-  <iframe id="frame" src="design-1.html" title="Design preview: Stripes"></iframe>
-</main>
-<script>
-  var frame = document.getElementById('frame');
-  var tabs = document.querySelectorAll('.tabs button');
-  tabs.forEach(function (b) {
-    b.addEventListener('click', function () {
-      tabs.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      frame.src = b.getAttribute('data-src');
-      frame.title = 'Design preview: ' + b.textContent;
-    });
-  });
-</script>
-</body>
-</html>
+---
+layout: default
+description: How to join a team at McKinley High School in Honolulu. What's in season, sports by season, the forms you need, upcoming games, and who to talk to.
+---
+{% assign s = site.data.settings %}{% assign t = site.data.pages.home %}{% assign today = site.time | date: "%Y-%m-%d" %}
+<section class="hero">
+  <img class="m" src="{{ '/assets/img/m.png' | relative_url }}" alt="" width="1372" height="990">
+  <svg class="sweep" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M-40 -20H230C170 220 210 430 330 660H-40Z"/><path d="M190 -20H430C370 220 410 430 530 660H300C180 430 140 220 190 -20Z"/>
+    <path d="M390 -20H630C570 220 610 430 730 660H500C380 430 340 220 390 -20Z"/><path d="M590 -20H830C770 220 810 430 930 660H700C580 430 540 220 590 -20Z"/>
+    <path d="M790 -20H1040V660H900C780 430 740 220 790 -20Z"/>
+  </svg>
+  <div class="wrap">
+    <h1><span>{{ t.headline_1 }}</span> <span>{{ t.headline_2 }}</span></h1>
+    <p>{{ t.intro }}</p>
+    <div class="acts"><a class="btn" href="{{ s.signup_url }}" target="_blank" rel="noopener">Join a Team</a><a class="btn line" href="{{ '/sports.html' | relative_url }}">See the sports</a></div>
+  </div>
+</section>
+
+{% assign cur = site.data.seasons | where: "key", s.current_season | first %}{% if cur %}{% assign now = site.data.sports | where: "season", cur.key %}
+<section class="season" id="season">
+  <div class="wrap">
+    <div class="rv"><h2>In season now</h2><p>{{ cur.name }}: {{ cur.months }}</p></div>
+    <ul class="now rv">
+      {% for sp in now %}<li>{{ sp.name }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+<section class="sports" id="sports">
+  <div class="wrap">
+    <h2 class="rv">Sports by season</h2>
+    <div class="cols">
+      {% for se in site.data.seasons %}{% assign list = site.data.sports | where: "season", se.key %}<div class="rv{% if se.key == s.current_season %} on{% endif %}"><h3>{{ se.name }} <small>{{ se.months }}{% if se.key == s.current_season %}. In season now.{% endif %}</small></h3>
+        <ul>{% for sp in list %}<li>{{ sp.name }}</li>{% endfor %}</ul></div>
+      {% endfor %}
+    </div>
+    <p class="levels">{{ site.data.pages.sports.levels }} <a href="{{ '/sports.html' | relative_url }}">See every sport and coach</a></p>
+  </div>
+</section>
+
+<section class="join" id="join">
+  {% include tiger.html %}
+  <div class="wrap">
+    <h2 class="rv">{{ t.join_heading }}</h2>
+    <ol class="steps">
+      <li class="rv"><b aria-hidden="true">1</b><h3>Sign up</h3><p>Fill out the athletics sign-up form with your name, grade, and the sports you want to play.</p></li>
+      <li class="rv"><b aria-hidden="true">2</b><h3>Do your forms</h3><ul><li>Physical, from your doctor. One per year.</li><li>Parent consent. One per sport.</li><li>Media release, signed by a parent.</li></ul></li>
+      <li class="rv"><b aria-hidden="true">3</b><h3>Get cleared</h3><p>Our athletic trainers check every form before you can come out for the team.</p></li>
+      <li class="rv"><b aria-hidden="true">4</b><h3>Keep your grades up</h3><p>A 2.0 GPA and no F's. Be in every class, on time.</p></li>
+    </ol>
+    <div class="acts"><a class="btn" href="{{ s.signup_url }}" target="_blank" rel="noopener">Join a Team</a><a class="btn line" href="{{ '/join.html#forms' | relative_url }}">Get the forms</a></div>
+  </div>
+</section>
+
+<section class="games" id="games">
+  <div class="wrap">
+    <h2 class="rv">Upcoming games</h2>
+    {% assign games = site.data.games | sort: "date" %}{% assign shown = 0 %}
+    <div class="cards" data-upcoming data-limit="3">
+      {% for g in games %}{% assign d = g.date | date: "%Y-%m-%d" %}{% if d >= today and shown < 6 %}{% assign shown = shown | plus: 1 %}
+      <article class="card rv{% if g.sample %} sample{% endif %}" data-date="{{ d }}"><div><p class="date">{{ g.date | date: "%a, %b %-d" }}{% if g.time and g.time != "" %} · {{ g.time }}{% endif %}</p><h3>{{ g.sport }}</h3><p>{% if g.home %}vs{% else %}at{% endif %} {{ g.opponent }}</p></div><footer>{{ g.location }}</footer></article>
+      {% endif %}{% endfor %}
+    </div>
+    <p class="empty"{% if shown > 0 %} hidden{% endif %}>{{ site.data.pages.schedule.empty }}</p>
+    <div class="acts"><a class="btn dark" href="{{ '/schedule.html' | relative_url }}">Full schedule and results</a></div>
+  </div>
+</section>
+
+<section class="people" id="people">
+  <div class="wrap">
+    <h2 class="rv">{{ t.people_heading }}</h2>
+    {% assign leads = site.data.staff | where_exp: "p", "p.group != 'assistant'" %}
+    <div class="team">
+      {% for p in leads %}<article class="rv"><img src="{{ p.photo | relative_url }}" alt="{{ p.name }}" loading="lazy"><h3>{{ p.name }}</h3><p class="role">{{ p.role }}{% if p.since %} since {{ p.since | split: " " | last }}{% endif %}</p>{% if p.ask_about %}<p>Ask {{ p.name | split: " " | first }} about {{ p.ask_about | downcase }}.</p>{% endif %}{% if p.email %}<p><a href="mailto:{{ p.email }}">{{ p.email }}</a></p>{% endif %}</article>
+      {% endfor %}
+    </div>
+    <div class="acts"><a class="btn dark" href="{{ '/about.html#staff' | relative_url }}">Meet the whole staff</a></div>
+  </div>
+</section>
+
+{% if site.posts.size > 0 %}
+<section class="newsband">
+  <div class="wrap">
+    <h2 class="rv">News</h2>
+    <ul class="newslist">
+      {% for post in site.posts limit: 3 %}<li class="rv"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>{% if post.summary %}<p>{{ post.summary }}</p>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}

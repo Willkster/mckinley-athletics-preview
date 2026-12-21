@@ -1,0 +1,27 @@
+---
+layout: page
+title: Contact
+description: Contact McKinley High School Athletics. Phone, email, address, and office hours.
+---
+{% assign s = site.data.settings %}{% assign t = site.data.pages.contact %}
+<section class="band">
+  <div class="wrap">
+    <p class="lede big">{{ t.intro }}</p>
+    <dl class="facts big rv">
+      <div><dt>Athletics office</dt><dd><a href="tel:{{ s.phone | remove: '-' }}">{{ s.phone }}</a><br><a href="mailto:{{ s.email }}">{{ s.email }}</a></dd></div>
+      <div><dt>Address</dt><dd>McKinley High School<br>{{ s.address_line }}<br>{{ s.city_line }}<br><a href="https://www.google.com/maps/search/?api=1&amp;query=McKinley+High+School+1039+S+King+St+Honolulu+HI+96814" target="_blank" rel="noopener">Open in Maps</a></dd></div>
+      <div><dt>Athletic director's office</dt><dd>{{ s.office_hours }}</dd></div>
+      <div><dt>Athletic training room</dt><dd>{{ s.training_hours }}</dd></div>
+      <div><dt>School main office</dt><dd><a href="tel:{{ s.school_phone | remove: '(' | remove: ')' | remove: ' ' | remove: '-' }}">{{ s.school_phone }}</a></dd></div>
+    </dl>
+  </div>
+</section>
+<section class="people alt">
+  <div class="wrap">
+    <h2 class="rv">Staff contacts</h2>
+    <ul class="contacts">
+      {% for p in site.data.staff %}{% if p.email and p.email != "" %}<li class="rv"><h3>{{ p.name }}</h3><p class="role">{{ p.role }}</p><p>{% if p.ask_about %}Ask about {{ p.ask_about | downcase }}.<br>{% endif %}<a href="mailto:{{ p.email }}">{{ p.email }}</a>{% if p.phone and p.phone != "" %}<br><a href="tel:{{ p.phone | remove: '-' | remove: ' ' | remove: '(' | remove: ')' }}">{{ p.phone }}</a>{% endif %}</p></li>
+      {% endif %}{% endfor %}
+    </ul>
+  </div>
+</section>

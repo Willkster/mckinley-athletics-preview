@@ -1,0 +1,30 @@
+# Builds the site the same way GitHub Pages does, then runs the page checks.
+# Runs on every push. Publishing itself is still done by GitHub Pages from main.
+name: Check site
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build with Jekyll (same as GitHub Pages)
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Check pages
+        run: |
+          BASE=$(grep -E '^baseurl:' _config.yml | awk '{print $2}' | tr -d '"')
+          if grep -qE '^launched: true' _config.yml; then L=--launched; else L=; fi
+          if [ "$GITHUB_REF_NAME" = "main" ]; then S=; else S=--strict; fi
+          python3 tools/validate.py _site --base "${BASE:-/}" $S $L
+      - name: Keep the built site for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: _site
+          retention-days: 7

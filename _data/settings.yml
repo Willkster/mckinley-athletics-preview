@@ -1,0 +1,18 @@
+# Site-wide details. Edited in Pages CMS under "Site settings".
+current_season: winter
+phone: 808-594-0940
+email: athletics@mckinleyhs.k12.hi.us
+school_phone: (808) 594-0400
+address_line: 1039 S. King St
+city_line: Honolulu, HI 96814
+signup_url: https://docs.google.com/forms/d/e/1FAIpQLSf6jG1DOat-p-Dhtot7UQ1Tu1liSDVfQuHxlsxvzoB51ET5IA/viewform
+office_hours: Monday to Friday, 8:00 am to 4:30 pm. Closed weekends.
+training_hours: Monday to Friday, 2:00 to 6:30 pm. Saturdays during games and events. Closed Sundays.
+training_location: Diamond Head side of the cafeteria
+gear_store_url: https://sideline.bsnsports.com/schools/hawaii/honolulu/mckinley-high-school
+# Social links stay blank until the school confirms which accounts are current.
+instagram_url: ""
+facebook_url: ""
+title_ix_url: https://docs.google.com/forms/d/e/1FAIpQLSfpw0TbERxHEnFHlZ-atg__NygpSpfpvUyAQKKchmanLrSrhQ/viewform?usp=sf_link
+# Optional one-line notice shown at the top of every page. Leave blank to hide it.
+announcement: ""

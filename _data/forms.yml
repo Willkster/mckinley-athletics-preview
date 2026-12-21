@@ -1,0 +1,14 @@
+# Required forms. Edited in Pages CMS under "Forms". Upload a new PDF to replace one.
+- title: Physical Examination for Athletes
+  file: /assets/forms/physical-exam-and-concussion-form.pdf
+  who: Your doctor fills it out and signs it.
+  how_often: Once a year
+  note: Includes the concussion information you and your parent sign.
+- title: Parent Consent, Release, and Assumption of Risk
+  file: /assets/forms/parent-consent-form.pdf
+  who: A parent or legal guardian signs it.
+  how_often: One for each sport
+- title: Student Publication, Audio, and Video Release
+  file: /assets/forms/media-release-form.pdf
+  who: A parent or legal guardian signs it and checks "Yes".
+  how_often: Once a year

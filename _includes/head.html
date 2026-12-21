@@ -1,0 +1,15 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% unless site.launched %}<meta name="robots" content="noindex, nofollow">
+{% endunless %}{% if page.url == "/" %}<title>{{ site.title }} | McKinley High School, Honolulu</title>{% else %}<title>{{ page.title | default: site.title }} | {{ site.title }}</title>{% endif %}
+<meta name="description" content="{{ page.description | default: page.summary | default: site.description | strip_html | strip_newlines | escape }}">
+{% if site.launched %}<link rel="canonical" href="{{ page.url | absolute_url }}">
+{% endif %}<link rel="icon" href="{{ '/assets/img/m.png' | relative_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<script>document.documentElement.className += ' js' + ('IntersectionObserver' in window ? ' io' : '');</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SportsOrganization","name":"McKinley High School Athletics","telephone":"{{ site.data.settings.phone }}","email":"{{ site.data.settings.email }}","address":{"@type":"PostalAddress","streetAddress":"1039 S. King St","addressLocality":"Honolulu","addressRegion":"HI","postalCode":"96814","addressCountry":"US"},"parentOrganization":{"@type":"HighSchool","name":"McKinley High School","telephone":"(808) 594-0400"}}
+</script>

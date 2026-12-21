@@ -1,0 +1,9 @@
+{% assign g = include.game %}{% assign d = g.date | date: "%Y-%m-%d" %}<li class="game{% if g.sample %} sample{% endif %}" data-date="{{ d }}">
+  <p class="gdate"><span>{{ g.date | date: "%a" }}</span> <b>{{ g.date | date: "%b" }} {{ g.date | date: "%-d" }}</b></p>
+  <div class="gmain">
+    <h3>{{ g.sport }}</h3>
+    <p>{% if g.home %}vs{% else %}at{% endif %} {{ g.opponent }}</p>
+  </div>
+  <p class="gwhere">{% if g.time and g.time != "" %}{{ g.time }}<br>{% endif %}{{ g.location }}</p>
+  {% if include.results %}<p class="gres">{{ g.result }}</p>{% else %}<p class="tag{% if g.home %} home{% endif %}">{% if g.home %}Home{% else %}Away{% endif %}</p>{% endif %}
+</li>

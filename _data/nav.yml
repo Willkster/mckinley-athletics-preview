@@ -1,0 +1,15 @@
+# Main menu. Not edited in Pages CMS.
+- url: /sports.html
+  label: Sports
+- url: /join.html
+  label: How to Join
+- url: /schedule.html
+  label: Schedule
+- url: /training.html
+  label: Training
+- url: /news/
+  label: News
+- url: /about.html
+  label: About
+- url: /contact.html
+  label: Contact

@@ -1,0 +1,89 @@
+# Words on each page. Edited in Pages CMS under "Page text".
+# Blank line between paragraphs starts a new paragraph.
+home:
+  headline_1: Find your team.
+  headline_2: Wear the M.
+  intro: 56 teams in 21 sports, right here on King Street. Here's how you get on one.
+  join_heading: How to join a team
+  people_heading: Who to talk to
+join:
+  title: Join a Team
+  intro: Four steps get you from sign-up to your first practice. Do them in order and ask us if you get stuck.
+  reminder: All forms need to be completed and verified by the Athletic Trainers before a student can come out for the team!
+sports:
+  title: Sports
+  intro: McKinley is proud of our athletic program, consisting of 56 teams in 21 sports.
+  levels: JV is for 9th and 10th graders. Varsity is open to 9th through 12th graders.
+schedule:
+  title: Game Schedule
+  intro: Upcoming games and recent results for McKinley teams.
+  empty: No games are posted right now. Check back soon, or ask your coach.
+training:
+  title: Athletic Training
+  quote: Guiding athletes to maximize their mind, soul, and body
+  about: >-
+    McKinley High School employs two full-time certified athletic trainers, who are certified through the Board of
+    Certification (BOC) and given the credentials, "ATC". In the State of Hawaii all athletic trainers must also be
+    registered with the Department of Commerce & Consumer Affairs. Athletic Trainers are responsible for directing
+    and administering the athletic healthcare program. This program involves all phases of health care including,
+    injury prevention, recognition, evaluation and referral of athletic injuries, rehabilitation, follow-up
+    evaluation and reconditioning, and education and counseling.
+  requirements: >-
+    In order to participate in McKinley Athletics, all student-athletes must submit both a Physical Examination for
+    Athletes as well as a Student Participation and Parent/Legal Guardian Consent, Release, and Assumption of Risk
+    Form. The Physical Exam for Athletes must be completed and signed by the student-athlete's physician. The
+    Consent, Release, and Assumption of Risk form must be completed by the student-athlete's parent or legal
+    guardian. Any student-athlete participating in any organized team activity must be medically cleared by their
+    physician and the Athletic Training staff prior to participation. All forms will be reviewed and approved by
+    the Athletic Training staff before a student-athlete is eligible to begin participation.
+  concussion: >-
+    As part of our ongoing Concussion Management Program all parents and student-athletes must receive annual
+    concussion education. This will be done through a short video. If you have not watched this video already,
+    please visit [HCAMP Brainspace](https://hcamp.info/). All student-athletes participating in contact sports must
+    also complete a neuropsychological baseline test, called the [ImPACT test](https://impacttest.com/).
+about:
+  title: About Us
+  statement: >-
+    The interscholastic athletic program at McKinley High School is an integral part of the educational program. We
+    focus on developing the student's full potential physically and mentally while promoting moral integrity and
+    social responsibility. Furthermore, the value of athletics is that it provides a laboratory of activities which
+    contribute to the total development of an individual, and to a greater degree, qualities of the human spirit;
+    among these are courage, discipline, loyalty, commitment to excellence, and cooperation.
+  goals:
+    - To provide wholesome opportunities for students to develop from their experiences, favorable habits and attitudes of social and group living in a democratic society.
+    - To instill the desire to win.
+    - To provide a positive experience for all participants.
+    - To help each athlete develop to his/her full potential physically and intellectually while nurturing his/her social and emotional growth.
+    - To exhibit good sportsmanship.
+    - To contribute to the development of a well-rounded individual including positive character traits, loyalty, discipline, cooperation, fair play, commitment to excellence, patience, tolerance, perseverance, and responsibility.
+    - To provide a common area of interest around which the school and community can build loyalties and unity.
+    - To maximize the number of participants in each sport and provide a safe environment where successful experiences occur.
+  coaching: |-
+    Coaching staff of McKinley Athletics are required to attend the annual coaching staff meeting & training as a part of their duties.
+
+    We believe that the success of any program depends on the personnel who direct it. Without well-qualified and competent personnel, neither ideal facilities nor the best of equipment will do much to improve the program.
+
+    Thus, in selecting a coach, the main consideration is his/her qualifications as an educator and as a coach, his/her effectiveness as a teacher, his/her ability to develop character, and his/her ability to instill and develop a competitive spirit in our student-athletes are vital attributes in a successful coach. Our head coaches have an understanding of knowledge in educational psychology, physiology, and training principles. We select the head coach of any sport based on the his/her experience, emotional control, understanding, loyalty, responsibility, professional conduct, and cooperation.
+  values: Sacrifice. Humility. Believe. Honor & Integrity. Passion with Excellence
+code:
+  intro: >-
+    It is a privilege to represent McKinley in our athletic program and thus, the school has the authority to
+    revoke this privilege when student athletes do not meet with the standards set forth. As a result, McKinley
+    High School has adopted "The Code for Living" from Athletes for a Better World:
+  preamble: >-
+    Because I have the opportunity and responsibility to make a difference in the lives of others, I commit to the
+    following Code for Living. I will take responsibility and appropriate actions when I fail to live up to this code.
+  individual:
+    - I will try to develop my skills to the best of my ability and to give my best effort in competition.
+    - I will compete within the rules of my sport.
+    - I will respect the dignity of every human being, and will not be abusive or dehumanizing of another either as an athlete or as a fan.
+  team:
+    - I will place team goals ahead of personal goals.
+    - I will be a positive influence on the relationships on the team.
+    - I will follow the team rules established by the coach.
+  society:
+    - I recognize that my behavior becomes a model others may choose to emulate, and will seek to be a positive influence in my community and world.
+    - I will work toward the goal of giving a significant amount of my time and income for the betterment of my community and world.
+contact:
+  title: Contact
+  intro: Questions about a team, a form, or a game? Call or email the athletics office.

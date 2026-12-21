@@ -1,0 +1,20 @@
+{% assign s = site.data.settings %}<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p class="say">Sacrifice. Humility. Believe.</p>
+      <p class="small">McKinley High School Athletics. Go Tigers.</p>
+    </div>
+    <div><h2>Visit</h2><p>McKinley High School<br>{{ s.address_line }}<br>{{ s.city_line }}</p></div>
+    <div><h2>Contact</h2><p><a href="tel:{{ s.phone | remove: '-' | remove: ' ' | remove: '(' | remove: ')' }}">{{ s.phone }}</a><br><a href="mailto:{{ s.email }}">{{ s.email }}</a></p>
+      {% if s.instagram_url != "" and s.instagram_url %}<p><a href="{{ s.instagram_url }}" target="_blank" rel="noopener">Instagram</a></p>{% endif %}
+      {% if s.facebook_url != "" and s.facebook_url %}<p><a href="{{ s.facebook_url }}" target="_blank" rel="noopener">Facebook</a></p>{% endif %}
+    </div>
+    <div><h2>More</h2><ul>
+      <li><a href="{{ '/join.html#forms' | relative_url }}">Forms</a></li>
+      <li><a href="{{ '/join.html#code' | relative_url }}">Athletic code</a></li>
+      {% if s.gear_store_url != "" and s.gear_store_url %}<li><a href="{{ s.gear_store_url }}" target="_blank" rel="noopener">Tigers gear</a></li>{% endif %}
+      {% if s.title_ix_url != "" and s.title_ix_url %}<li><a href="{{ s.title_ix_url }}" target="_blank" rel="noopener">Title IX complaint form</a></li>{% endif %}
+      <li><a href="https://www.mckinley.k12.hi.us/" target="_blank" rel="noopener">McKinley High School</a></li>
+    </ul></div>
+  </div>
+</footer>

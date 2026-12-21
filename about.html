@@ -1,0 +1,60 @@
+---
+layout: page
+title: About Us
+description: About McKinley High School Athletics. Our program, our goals, our coaches, and the staff who run it.
+kicker: McKinley Athletics
+---
+{% assign t = site.data.pages.about %}
+<section class="band">
+  <div class="wrap two">
+    <h2 class="rv">Our program</h2>
+    <div class="prose rv">{{ t.statement | markdownify }}</div>
+  </div>
+</section>
+<section class="band alt" id="goals">
+  <div class="wrap">
+    <h2 class="rv">Goals of our athletic program</h2>
+    <ol class="goals">
+      {% for g in t.goals %}<li class="rv">{{ g }}</li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+<section class="band" id="coaches">
+  <div class="wrap two">
+    <h2 class="rv">Our coaching staff</h2>
+    <div class="prose rv">{{ t.coaching | markdownify }}</div>
+  </div>
+</section>
+<section class="band dark values">
+  {% include tiger.html %}
+  <div class="wrap"><p class="say rv">{{ t.values }}</p></div>
+</section>
+<section class="people" id="staff">
+  <div class="wrap">
+    <h2 class="rv">Athletic staff</h2>
+    {% assign leads = site.data.staff | where_exp: "p", "p.group != 'assistant'" %}
+    <div class="bios">
+      {% for p in leads %}<article class="bio rv" id="{{ p.name | slugify }}">
+        <img src="{{ p.photo | relative_url }}" alt="{{ p.name }}" loading="lazy">
+        <div>
+          <h3>{{ p.name }}{% if p.credentials %}, {{ p.credentials }}{% endif %}</h3>
+          <p class="role">{{ p.role }}</p>
+          <dl class="mini">
+            {% if p.email and p.email != "" %}<div><dt>Email</dt><dd><a href="mailto:{{ p.email }}">{{ p.email }}</a></dd></div>{% endif %}
+            {% if p.phone and p.phone != "" %}<div><dt>Phone</dt><dd><a href="tel:{{ p.phone | remove: '-' | remove: ' ' | remove: '(' | remove: ')' }}">{{ p.phone }}</a></dd></div>{% endif %}
+            {% if p.hours and p.hours != "" %}<div><dt>Office hours</dt><dd>{{ p.hours }}</dd></div>{% endif %}
+          </dl>
+          <div class="prose">{{ p.bio | markdownify }}</div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <h2 class="sub rv">Assistant athletic directors</h2>
+    {% assign assts = site.data.staff | where: "group", "assistant" %}
+    <div class="team small">
+      {% for p in assts %}<article class="rv"><img src="{{ p.photo | relative_url }}" alt="{{ p.name }}" loading="lazy"><h3>{{ p.name }}</h3><p class="role">{{ p.role }}</p>{% if p.note %}<p>{{ p.note }}</p>{% endif %}</article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

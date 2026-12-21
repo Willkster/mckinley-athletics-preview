@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<section class="phero">
+  {% include tiger.html %}
+  <div class="wrap">
+    {% if page.kicker %}<p class="kicker">{{ page.kicker }}</p>{% endif %}
+    <h1>{{ page.heading | default: page.title }}</h1>
+    {% if page.intro %}<p class="lede">{{ page.intro }}</p>{% endif %}
+  </div>
+</section>
+{{ content }}
